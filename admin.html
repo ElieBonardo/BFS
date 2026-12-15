@@ -5666,63 +5666,62 @@ if (addProductForm) {
     }
   });
 }
-/* AJOUTER UN NOUVEAU PRODUIT */
 // PROTECTION DU FORMULAIRE PRODUITS
 function applyProductPermissions() {
-const addForm = document.getElementById(“addProductForm”);
+  const addForm = document.getElementById("addProductForm");
 
-if (addForm) {
-addForm.hidden = currentRole === “manager”;
-}
+  if (addForm) {
+    addForm.hidden = currentRole === "manager";
+  }
 
-// Menus réservés au propriétaire
-document.querySelectorAll(”[data-owner-only=‘true’]”).forEach(element => {
-element.hidden = currentRole !== “owner”;
-});
+  // Menus réservés au propriétaire
+  document.querySelectorAll("[data-owner-only='true']").forEach(element => {
+    element.hidden = currentRole !== "owner";
+  });
 
-// Tableau de bord global
-const dashboardLink = document.querySelector(
-‘[data-panel=“dashboardStats”]’
-);
+  // Tableau de bord global
+  const dashboardLink = document.querySelector(
+    '[data-panel="dashboardStats"]'
+  );
 
-const dashboardPanel = document.getElementById(“dashboardStats”);
+  const dashboardPanel = document.getElementById("dashboardStats");
 
-if (dashboardLink) {
-dashboardLink.hidden = currentRole !== “owner”;
-}
+  if (dashboardLink) {
+    dashboardLink.hidden = currentRole !== "owner";
+  }
 
-if (dashboardPanel && currentRole === “manager”) {
-dashboardPanel.hidden = true;
-}
+  if (dashboardPanel && currentRole === "manager") {
+    dashboardPanel.hidden = true;
+  }
 
-// Dettes que BFS doit payer
-const payableDebtsLink = document.querySelector(
-‘[data-panel=“payableDebtsPanel”]’
-);
+  // Dettes que BFS doit payer
+  const payableDebtsLink = document.querySelector(
+    '[data-panel="payableDebtsPanel"]'
+  );
 
-if (payableDebtsLink) {
-payableDebtsLink.hidden = currentRole !== “owner”;
-}
+  if (payableDebtsLink) {
+    payableDebtsLink.hidden = currentRole !== "owner";
+  }
 
-// Sélecteur des dépenses
-const expenseStore = document.getElementById(“expenseStore”);
+  // Sélecteur des dépenses
+  const expenseStore = document.getElementById("expenseStore");
 
-if (expenseStore) {
-if (currentRole === “manager”) {
-expenseStore.value = String(currentStoreId);
-expenseStore.disabled = true;
-} else {
-expenseStore.disabled = false;
-}
-}
+  if (expenseStore) {
+    if (currentRole === "manager") {
+      expenseStore.value = String(currentStoreId);
+      expenseStore.disabled = true;
+    } else {
+      expenseStore.disabled = false;
+    }
+  }
 
-// Prix personnalisé : propriétaire et gestionnaire
-const customSalePriceSection =
-document.getElementById(“customSalePriceSection”);
+  // Prix personnalisé : propriétaire et gestionnaire
+  const customSalePriceSection =
+    document.getElementById("customSalePriceSection");
 
-if (customSalePriceSection) {
-customSalePriceSection.hidden = false;
-}
+  if (customSalePriceSection) {
+    customSalePriceSection.hidden = false;
+  }
 }
 
 
