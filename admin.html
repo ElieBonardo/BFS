@@ -5716,13 +5716,13 @@ function applyProductPermissions() {
     }
   }
 
-  // Prix personnalisé : propriétaire uniquement
-  const customSalePriceSection =
-    document.getElementById("customSalePriceSection");
+  // Prix personnalisé : propriétaire et gestionnaire
+const customSalePriceSection =
+document.getElementById(“customSalePriceSection”);
 
-  if (customSalePriceSection) {
-    customSalePriceSection.hidden = currentRole !== "owner";
-  }
+if (customSalePriceSection) {
+customSalePriceSection.hidden = false;
+}
 }
 
 /* 8. CHARGEMENT DES COMMANDES ET STATISTIQUES */
